@@ -5,7 +5,7 @@ using WebStoreMVC.Mapper;
 
 namespace WebStoreMVC.Controllers
 {
-    public class HomeController(MyContextShopMVC myContext, 
+    public class HomeController(MyContextShopMVC myContext,
         CategoryMapper categoryMapper,
         ProductMapper productMapper) : Controller
     {
@@ -23,10 +23,12 @@ namespace WebStoreMVC.Controllers
                 .SingleOrDefault(c => c.Slug == categorySlug);
             long catId = cat!.Id;
 
+            ViewBag.CategoryName = cat.Name;
+
             var items = myContext.Products
-                .Include(x=>x.Category)
-                .Include(x=>x.ProductImages)
-                .Where(x=>x.CategoryId == catId)
+                .Include(x => x.Category)
+                .Include(x => x.ProductImages)
+                .Where(x => x.CategoryId == catId)
                 .ToList();
             var modal = productMapper.ListProductEntityToItemModels(items);
             return View(modal);
